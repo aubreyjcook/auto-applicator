@@ -1,0 +1,64 @@
+# Copy to config.toml and fill in. Secrets may also come from env vars
+# (AUTO_APPLICATOR_* or nested keys documented in README).
+
+[profile]
+full_name = "Ada Lovelace"
+first_name = "Ada"
+last_name = "Lovelace"
+email = "ada@example.com"
+phone = "+1-555-0100"
+location = "San Francisco, CA"
+linkedin_url = "https://www.linkedin.com/in/example"
+portfolio_url = "https://example.com"
+resume_path = "./resume.pdf"
+cover_letter_template = """
+Dear Hiring Team,
+
+I am applying for the {{title}} role at {{company}}. My background aligns with this opportunity and I would welcome the chance to contribute.
+
+Best regards,
+{{full_name}}
+"""
+
+[search]
+keywords = ["rust engineer", "backend engineer", "systems engineer"]
+locations = ["Remote", "San Francisco"]
+# Require at least this many keyword hits in title+description (case-insensitive)
+min_match_score = 1
+# Skip jobs whose title contains any of these (case-insensitive)
+exclude_keywords = ["senior staff", "principal", "director", "intern"]
+max_applications_per_run = 25
+delay_seconds_min = 8
+delay_seconds_max = 20
+
+[sources.ats]
+enabled = true
+# Board tokens / company slugs for public job board APIs
+greenhouse_boards = ["airbnb", "stripe"]
+lever_companies = ["netflix"]
+ashby_boards = ["openai"]
+
+[sources.linkedin]
+# Requires Chrome + chromedriver listening on browser.webdriver_url
+enabled = false
+email = "you@example.com"
+password = "replace-me"
+# Easy Apply only
+easy_apply_only = true
+
+[sources.indeed]
+# Requires Chrome + chromedriver listening on browser.webdriver_url
+enabled = false
+email = "you@example.com"
+password = "replace-me"
+
+[browser]
+# WebDriver endpoint (start chromedriver yourself, or leave default)
+webdriver_url = "http://localhost:9515"
+headless = true
+# Path to chromedriver if you want the tool to spawn it (optional)
+# chromedriver_path = "C:/path/to/chromedriver.exe"
+
+[storage]
+# Default: ~/.local/share/auto-applicator/applications.db (Windows: %APPDATA%/auto-applicator/)
+# database_path = "./applications.db"
